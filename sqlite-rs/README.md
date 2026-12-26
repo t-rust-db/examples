@@ -67,3 +67,25 @@ the version it uses:
    sibling of this `examples` repo under `t-rust-db/` (cargo rebuilds only
    what changed, so this is quick once built)
 3. `sqlite-rs` on `$PATH` — a globally installed/linked build
+
+## Foreign keys
+
+`foreign-keys/` checks sqlite-rs's foreign key enforcement against the real
+`sqlite3`. Each `cases/*.sql` runs through both, on separate copies of
+`schema.sql`; both must succeed or fail as the case says, leave the same rows
+in every table, and the sqlite-rs file must pass `integrity_check`.
+
+```bash
+./foreign-keys/run.sh
+```
+
+It covers `PRAGMA foreign_keys` off and on; `CASCADE`, `SET NULL`,
+`SET DEFAULT`, `RESTRICT` and `NO ACTION`; deferred keys and
+`defer_foreign_keys`; self-referential and two-column keys; `REPLACE`;
+statement atomicity; and `foreign_key_check`. It exits non-zero on any
+difference.
+
+It needs a sqlite-rs whose `exec` enforces foreign keys
+([t-rust-db/tools#141](https://github.com/t-rust-db/tools/pull/141)); until
+that is merged, point `SQLITE_RS` at a build of that branch. `ORACLE` picks
+the `sqlite3` to compare with.
