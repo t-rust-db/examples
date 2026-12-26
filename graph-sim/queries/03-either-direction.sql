@@ -1,0 +1,2 @@
+-- Neighbours ignoring direction.
+SELECT dst FROM edge WHERE src = 33 UNION SELECT src FROM edge WHERE dst = 33 ORDER BY 1

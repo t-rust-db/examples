@@ -3,14 +3,15 @@
 Runnable examples for the t-rust-db family of products. Each one is a
 directory with a `run.sh` and a README: it builds or generates its own
 fixture, runs against the real binaries, and prints what it does. The
-Parquet examples also check themselves against DuckDB and exit non-zero on
-a mismatch.
+Parquet examples also check themselves against DuckDB, and `graph-sim` and
+the foreign key cases against `sqlite3`; they exit non-zero on a mismatch.
 
 | Example | Product | What it shows |
 |---|---|---|
 | [`column-rs/`](column-rs/) | column-rs | A tour of column-rs's SQL subset over Parquet |
 | [`column-rs-threat/`](column-rs-threat/) | column-rs | Fraud and threat-detection queries over payment events |
-| [`sqlite-rs/`](sqlite-rs/) | sqlite-rs | A four-table SQLite database, joined |
+| [`sqlite-rs/`](sqlite-rs/) | sqlite-rs | A four-table SQLite database, joined; foreign keys checked against `sqlite3` |
+| [`graph-sim/`](graph-sim/) | sqlite-rs | A graph database simulated on node and edge tables |
 | [`parquet-codecs/`](parquet-codecs/) | db-core, column-rs | Parquet codecs across two writers and two readers, with read timings |
 | [`parquet-tiered/`](parquet-tiered/) | db-core, column-rs | A striped (tiered) table written hour by hour and read back |
 | [`parquet-sqlite-join/`](parquet-sqlite-join/) | column-rs | A Parquet event table joined to SQLite lookup tables |
@@ -40,7 +41,15 @@ ranking.
 sqlite-rs, the byte-compatible SQLite clone, over a database built with the
 real `sqlite3`: directors, movies, actors and a cast junction table
 (Tarantino's and the Coen Brothers' films), queried with a join across all
-four tables.
+four tables. Its `foreign-keys/` cases run each referential action and
+deferred check through sqlite-rs and `sqlite3` and compare the results.
+
+### [`graph-sim/`](graph-sim/): a graph on two tables
+
+Nodes and edges as tables: neighbours, fixed-length paths, triangles and
+typed patterns as joins, cascading node deletes, and breadth-first search,
+shortest paths and connected components as loops, each compared with
+`sqlite3`.
 
 ### [`parquet-codecs/`](parquet-codecs/): codecs, writers and readers
 
@@ -79,7 +88,7 @@ its output must pass. Needs column-rs 0.28.0 or later.
 
 - **DuckDB** on `PATH` for the Parquet examples (fixtures and the reference
   reader), and the real **`sqlite3`** for `sqlite-rs/` and
-  `parquet-sqlite-join/`.
+  `parquet-sqlite-join/` and `graph-sim/`.
 - **column-rs** and **sqlite-rs** from
   [t-rust-db/tools](https://github.com/t-rust-db/tools), found as
   `$COLUMN_RS` / `$SQLITE_RS`, else built from a sibling `../tools`
