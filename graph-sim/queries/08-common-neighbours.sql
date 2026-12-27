@@ -1,2 +1,12 @@
 -- Pairs that point at the same node.
+--
+-- Which two nodes share a target? The start of a recommendation.
+--
+-- Cypher:
+--   MATCH (a)-->(t)<--(b)
+--   WHERE a.id < b.id
+--   RETURN a.id, b.id, t.id
+--   ORDER BY a.id, b.id, t.id
+--
+-- Here: Two edges joined on dst; a.src < b.src reports each pair once.
 SELECT a.src, b.src, a.dst FROM edge a JOIN edge b ON b.dst = a.dst AND a.src < b.src ORDER BY 1, 2, 3

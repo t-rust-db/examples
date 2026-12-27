@@ -1,2 +1,13 @@
 -- Two hops out, without the direct neighbours.
+--
+-- Friend-of-a-friend: what node 10 reaches in two steps but not in one.
+--
+-- Cypher:
+--   MATCH (a {id: 10})-->()-->(n)
+--   WHERE NOT (a)-->(n)
+--   RETURN DISTINCT n.id
+--   ORDER BY n.id
+--
+-- Here: A self-join of edge for the two hops; the pattern predicate
+-- becomes NOT IN.
 SELECT DISTINCT b.dst FROM edge a JOIN edge b ON b.src = a.dst WHERE a.src = 10 AND b.dst NOT IN (SELECT dst FROM edge WHERE src = 10) ORDER BY 1

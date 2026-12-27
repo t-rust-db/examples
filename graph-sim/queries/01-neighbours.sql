@@ -1,2 +1,12 @@
 -- Outgoing neighbours of one node.
+--
+-- What does node 30 point at, and by which relationship?
+--
+-- Cypher:
+--   MATCH (a {id: 30})-[e]->(n)
+--   RETURN type(e), n.name
+--   ORDER BY type(e), n.name
+--
+-- Here: One join: the edge rows with src = 30, a prefix of the primary
+-- key, then each target in node.
 SELECT e.kind, n.name FROM edge e JOIN node n ON n.id = e.dst WHERE e.src = 30 ORDER BY 1, 2

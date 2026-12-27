@@ -1,2 +1,12 @@
 -- A typed pattern: (user)-->(service).
+--
+-- Every relationship from a user to a service.
+--
+-- Cypher:
+--   MATCH (u:user)-[e]->(s:service)
+--   RETURN u.name, s.name, type(e)
+--   ORDER BY u.id, s.id, type(e)
+--
+-- Here: A node label is a column, so it becomes a WHERE condition on each
+-- end of the join.
 SELECT u.name, s.name, e.kind FROM node u JOIN edge e ON e.src = u.id JOIN node s ON s.id = e.dst WHERE u.label = 'user' AND s.label = 'service' ORDER BY u.id, s.id, e.kind

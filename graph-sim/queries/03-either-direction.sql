@@ -1,2 +1,12 @@
 -- Neighbours ignoring direction.
+--
+-- Every node one step from node 33, whichever way the arrow points.
+--
+-- Cypher:
+--   MATCH ({id: 33})--(n)
+--   RETURN DISTINCT n.id
+--   ORDER BY n.id
+--
+-- Here: SQL has no undirected edge, so it takes both lookups and UNION
+-- removes the duplicates.
 SELECT dst FROM edge WHERE src = 33 UNION SELECT src FROM edge WHERE dst = 33 ORDER BY 1

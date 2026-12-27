@@ -30,13 +30,13 @@ sql_of() {
     grep -v '^[[:space:]]*--' "$1" | tr '\n' ' '
 }
 
-# Stops unless $BIN enforces foreign keys, which needs tools#141.
+# Stops unless $BIN enforces foreign keys.
 require_foreign_keys() {
     local db="$1/probe.db"
     "$ORACLE" "$db" "CREATE TABLE p(x)"
     if ! "$BIN" exec "$db" "PRAGMA foreign_keys = ON" >/dev/null 2>&1; then
-        echo "$BIN does not support PRAGMA foreign_keys; build t-rust-db/tools with" >&2
-        echo "https://github.com/t-rust-db/tools/pull/141 or set SQLITE_RS." >&2
+        echo "$BIN does not support PRAGMA foreign_keys; rebuild t-rust-db/tools" >&2
+        echo "from main, or set SQLITE_RS." >&2
         exit 2
     fi
 }

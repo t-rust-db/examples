@@ -12,6 +12,8 @@ INSERT INTO node SELECT n,
 INSERT INTO edge SELECT n, n + 1, 'next', 1 + n % 4 FROM seq WHERE n < 60;
 INSERT INTO edge SELECT n, n + 7, 'skip', 9 FROM seq WHERE n <= 53 AND n % 5 = 0;
 INSERT INTO edge SELECT n, n - 3, 'back', 2 FROM seq WHERE n <= 60 AND n > 3 AND n % 11 = 0;
+-- three triangles on the chain: n -> n+1 -> n+2 -> n
+INSERT INTO edge SELECT n + 2, n, 'loop', 3 FROM seq WHERE n <= 58 AND n % 20 = 4;
 -- island 2: a tree
 INSERT INTO edge SELECT 61 + (n - 62) / 3, n, 'child', 1 + n % 5 FROM seq WHERE n BETWEEN 62 AND 100;
 -- island 3: a ring with chords

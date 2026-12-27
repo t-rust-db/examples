@@ -1,2 +1,12 @@
 -- The nodes with most edges.
+--
+-- The ten nodes of highest degree, incoming and outgoing together.
+--
+-- Cypher:
+--   MATCH (n)-[e]-()
+--   RETURN n.id, count(e) AS degree
+--   ORDER BY degree DESC, n.id
+--   LIMIT 10
+--
+-- Here: UNION ALL lists each edge once per end, then GROUP BY counts them.
 SELECT id, COUNT(*) AS degree FROM (SELECT src AS id FROM edge UNION ALL SELECT dst FROM edge) GROUP BY id ORDER BY degree DESC, id LIMIT 10

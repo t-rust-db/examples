@@ -85,7 +85,5 @@ It covers `PRAGMA foreign_keys` off and on; `CASCADE`, `SET NULL`,
 statement atomicity; and `foreign_key_check`. It exits non-zero on any
 difference.
 
-It needs a sqlite-rs whose `exec` enforces foreign keys
-([t-rust-db/tools#141](https://github.com/t-rust-db/tools/pull/141)); until
-that is merged, point `SQLITE_RS` at a build of that branch. `ORACLE` picks
-the `sqlite3` to compare with.
+A sqlite-rs from `t-rust-db/tools` main. `SQLITE_RS` picks a binary, and
+`ORACLE` the `sqlite3` to compare with.
