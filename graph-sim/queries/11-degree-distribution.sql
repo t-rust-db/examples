@@ -1,2 +1,14 @@
 -- How many nodes have each out-degree.
+--
+-- The shape of the graph: how many nodes have 0, 1, 2... outgoing edges.
+--
+-- Cypher:
+--   MATCH (n)
+--   OPTIONAL MATCH (n)-[e]->()
+--   WITH n, count(e) AS degree
+--   RETURN degree, count(*)
+--   ORDER BY degree
+--
+-- Here: OPTIONAL MATCH is a LEFT JOIN, which keeps the nodes with degree
+-- 0. Two levels of GROUP BY.
 SELECT degree, COUNT(*) FROM (SELECT n.id, COUNT(e.dst) AS degree FROM node n LEFT JOIN edge e ON e.src = n.id GROUP BY n.id) GROUP BY degree ORDER BY degree

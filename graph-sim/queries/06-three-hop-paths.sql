@@ -1,2 +1,13 @@
 -- Every path of exactly three edges from one node.
+--
+-- All three-step walks from node 5, with their total weight.
+--
+-- Cypher:
+--   MATCH (a {id: 5})-[x]->(b)-[y]->(c)-[z]->(d)
+--   RETURN a.id, b.id, c.id, d.id, x.weight + y.weight + z.weight AS total
+--   ORDER BY a.id, b.id, c.id, d.id, total
+--
+-- Here: One join of edge per hop. Cypher never uses a relationship twice
+-- in a match; a SQL self-join can, so on a graph with two-node cycles the
+-- SQL needs that condition written out.
 SELECT a.src, a.dst, b.dst, c.dst, a.weight + b.weight + c.weight FROM edge a JOIN edge b ON b.src = a.dst JOIN edge c ON c.src = b.dst WHERE a.src = 5 ORDER BY 1, 2, 3, 4, 5

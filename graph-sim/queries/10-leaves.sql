@@ -1,2 +1,12 @@
 -- Nodes with no way out.
+--
+-- Sinks: nodes without an outgoing relationship.
+--
+-- Cypher:
+--   MATCH (n)
+--   WHERE NOT (n)-->()
+--   RETURN n.id, n.name
+--   ORDER BY n.id
+--
+-- Here: NOT EXISTS over edge.
 SELECT id, name FROM node n WHERE NOT EXISTS (SELECT 1 FROM edge e WHERE e.src = n.id) ORDER BY id

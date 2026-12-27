@@ -83,18 +83,14 @@ bfs 101
 # Cheapest path: relax every edge until no distance improves.
 traversals "weighted shortest paths"
 write "dijkstra: start" "CREATE TABLE dist(id INTEGER PRIMARY KEY, cost INTEGER);
-    CREATE TABLE step(id INTEGER, cost INTEGER, weight INTEGER);
     INSERT INTO dist VALUES (1, 0);"
 before="" now="start"
 while [ "$now" != "$before" ]; do
     before="$now"
-    # The join is staged in `step` because a join cannot yet return
-    # `cost + weight` next to a column (t-rust-db/db-core#1078).
-    step "DELETE FROM step;
-        INSERT INTO step SELECT e.dst, d.cost, e.weight FROM dist d JOIN edge e ON e.src = d.id;
-        INSERT OR REPLACE INTO dist
+    step "INSERT OR REPLACE INTO dist
             SELECT id, MIN(cost) FROM (
-                SELECT id, cost FROM dist UNION ALL SELECT id, cost + weight FROM step
+                SELECT id, cost FROM dist
+                UNION ALL SELECT e.dst, d.cost + e.weight FROM dist d JOIN edge e ON e.src = d.id
             ) GROUP BY id"
     now="$(value "SELECT COUNT(*), SUM(cost) FROM dist")"
 done

@@ -1,2 +1,12 @@
 -- Incoming neighbours, through the index on dst.
+--
+-- Who points at node 30?
+--
+-- Cypher:
+--   MATCH (n)-[e]->(a {id: 30})
+--   RETURN type(e), n.name
+--   ORDER BY type(e), n.name
+--
+-- Here: The same join from the other end. The index edge_dst exists for
+-- this direction.
 SELECT e.kind, n.name FROM edge e JOIN node n ON n.id = e.src WHERE e.dst = 30 ORDER BY 1, 2
