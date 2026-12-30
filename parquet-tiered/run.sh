@@ -56,13 +56,12 @@ if [ "$codecs" != "ZSTD" ]; then
 fi
 
 # "DUCKDB||COLUMN_RS" when the readers need their own SQL for one answer:
-# column-rs prints a timestamp aggregate as epoch nanoseconds.
 QUERIES=(
     "SELECT count(*), count(amount), sum(amount) FROM T"
     "SELECT kind, count(*), sum(amount) FROM T GROUP BY kind ORDER BY kind"
     "SELECT count(*), sum(amount) FROM T WHERE session_id = 3300"
     "SELECT session_id, count(*) FROM T WHERE session_id >= 3250 AND session_id < 3260 GROUP BY session_id ORDER BY session_id"
-    "SELECT epoch_ns(min(ts)), epoch_ns(max(ts)) FROM T||SELECT min(ts), max(ts) FROM T"
+    "SELECT min(ts), max(ts) FROM T"
 )
 echo
 echo "== queries (column-rs over $TABLE, DuckDB over the manifest's files)"

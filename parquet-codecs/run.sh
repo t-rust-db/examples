@@ -74,13 +74,14 @@ done
 
 # The queries, with T for the table (column-rs names a file's table after
 # its stem). "DUCKDB||COLUMN_RS" gives each reader its own SQL for one
-# answer: column-rs prints a timestamp aggregate as epoch microseconds.
+# The last query rebuilds a naive UTC timestamp on the DuckDB side, so both
+# file kinds print as column-rs does.
 QUERIES=(
     "SELECT count(*), count(amount), sum(amount), min(id), max(id) FROM T"
     "SELECT kind, count(*), sum(amount), count(note) FROM T GROUP BY kind ORDER BY kind"
     "SELECT count(*) FROM T WHERE note IS NULL"
     "SELECT user_name, count(*) FROM T WHERE kind = 'checkout' GROUP BY user_name ORDER BY user_name LIMIT 5"
-    "SELECT epoch_us(min(ts)), epoch_us(max(ts)) FROM T||SELECT min(ts), max(ts) FROM T"
+    "SELECT make_timestamp(epoch_us(min(ts))), make_timestamp(epoch_us(max(ts))) FROM T||SELECT min(ts), max(ts) FROM T"
 )
 
 fail=0

@@ -115,5 +115,5 @@ Before db-core v0.156.0 column-rs took 86-102 ms on the first search and
   rest is DuckDB's default level 3. Tracked in db-core#692.
 - **Timestamps:** db-core writes `ts` as UTC-adjusted, which DuckDB reads
   as `TIMESTAMP WITH TIME ZONE`; DuckDB's own files hold a plain
-  `TIMESTAMP`. The instants are the same, so the timestamp query compares
-  epoch microseconds.
+  `TIMESTAMP`. The instants are the same, so the timestamp query has
+  DuckDB print them as naive UTC, the way column-rs does.
